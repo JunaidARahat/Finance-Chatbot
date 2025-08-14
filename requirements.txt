@@ -1,9 +1,9 @@
-langchain
-langchain-openai
-langchain-astradb
-datasets
-pypdf
-python-dotenv
-flask
+langchain==0.3.27
+langchain-openai==0.3.30
+langchain-astradb==0.6.0
+datasets==4.0.0
+pypdf==6.0.0
+python-dotenv==1.1.1
+Flask==3.1.1
 
 -e .
