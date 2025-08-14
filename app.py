@@ -1,15 +1,13 @@
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, request
 from dotenv import load_dotenv
-import os
-from financebot.retrieval_generation import generation
-from financebot.data_ingestion import ingestdata
+from financebot.bot import FinanceBot
 
 app = Flask(__name__)
 
 load_dotenv()
 
-vstore=ingestdata("done")
-chain=generation(vstore)
+# Initialize the FinanceBot
+finance_bot = FinanceBot()
 
 @app.route("/")
 def index():
@@ -18,10 +16,10 @@ def index():
 @app.route("/get", methods=["GET", "POST"])
 def chat():
     msg = request.form["msg"]
-    input = msg
-    result=chain.invoke(input)
+    input_text = msg
+    result = finance_bot.get_response(input_text)
     print("Response : ", result)
     return str(result)
 
 if __name__ == '__main__':
-    app.run(debug= True)
+    app.run(debug=True)
