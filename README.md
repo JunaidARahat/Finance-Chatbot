@@ -30,3 +30,25 @@ pip install -r requirements.txt
 ```
 python app.py
 ```
+
+## API Endpoints
+
+The Finance Chatbot provides the following API endpoints:
+
+### 1. `/`
+
+- **Method**: GET
+- **Description**: Displays the chat interface.
+- **Usage**: Open your web browser and navigate to `http://localhost:5000/`.
+
+### 2. `/get`
+
+- **Method**: GET, POST
+- **Description**: Sends a message to the chatbot and returns the response.
+- **Parameters**:
+  - `msg` (string): The message to send to the chatbot.
+- **Usage Example**:
+
+```bash
+curl -X POST -d "msg=What are the latest financial news?" http://localhost:5000/get
+```
